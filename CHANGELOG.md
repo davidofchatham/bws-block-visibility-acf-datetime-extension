@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- A release tagged without its built `.zip` now offers installed sites no update, instead of installing the repository source tree with its dev files (the Plugin Update Checker call in the main plugin file passes `REQUIRE_RELEASE_ASSETS`).
+
 ## [1.0.0] - 2026-10-01
 
 ### Added
