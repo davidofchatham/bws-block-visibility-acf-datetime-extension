@@ -27,7 +27,7 @@ $bws_acf_datetime_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactor
 	'bws-block-visibility-acf-datetime-extension'
 );
 // Use the release-attached versioned zip, not the branch tip.
-$bws_acf_datetime_update_checker->getVcsApi()->enableReleaseAssets( '/bws-block-visibility-acf-datetime-extension-[\d.]+\.zip/' );
+$bws_acf_datetime_update_checker->getVcsApi()->enableReleaseAssets( '/bws-block-visibility-acf-datetime-extension-[\d.]+\.zip/', \YahnisElsts\PluginUpdateChecker\v5p7\Vcs\Api::REQUIRE_RELEASE_ASSETS );
 
 // Check Block Visibility version.
 if ( ! defined( 'BLOCK_VISIBILITY_VERSION' ) ||
