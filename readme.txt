@@ -100,10 +100,6 @@ Yes! You can create multiple rule sets with AND/OR logic, just like other Block 
 3. Operator selection dropdown
 4. Rule sets configuration with multiple conditions
 
-== Changelog ==
-
-The full changelog is in [CHANGELOG.md](https://github.com/davidofchatham/bws-block-visibility-acf-datetime-extension/blob/master/CHANGELOG.md).
-
 == Upgrade Notice ==
 
 = 1.0.0 =

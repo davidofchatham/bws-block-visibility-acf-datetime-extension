@@ -1,1 +1,4 @@
 * text=auto
+
+# CRLF breaks bash on a Windows checkout.
+*.sh text eol=lf

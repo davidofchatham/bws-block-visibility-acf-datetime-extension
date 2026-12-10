@@ -1,12 +1,26 @@
 # Releasing
 
+## Changelog
+
+`CHANGELOG.md` is the only changelog, in [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) form. `readme.txt` has no `== Changelog ==` section.
+
+`[Unreleased]` is the difference from the last release, not a work log: a change a user would notice has an entry, a change to something itself new in `[Unreleased]` edits that entry, a fix to a bug that only unreleased work introduced adds none, and work added and then removed leaves nothing. Tests, fixtures, tooling, and developer docs add nothing.
+
+New code says `@since Unreleased`, not a guessed version.
+
 ## Version bump
 
-Update the version in **all** of these, and move the `[Unreleased]` entries in `CHANGELOG.md` under the new version heading with its date (and update the link references at the bottom):
+Update the version in **all** of these:
 
-- `readme.txt`: Stable tag and Upgrade Notice
+- `readme.txt`: Stable tag
 - `package.json`: the `version` field
-- `bws-block-visibility-acf-datetime-extension.php`: the `Version` header
+- `bws-block-visibility-acf-datetime-extension.php`: the `Version` header and `BWS_ACF_DATETIME_VERSION`
+
+Then:
+
+- Move the `[Unreleased]` entries in `CHANGELOG.md` under a `## [X.Y.Z] - YYYY-MM-DD` heading, and update the link references at the bottom.
+- Replace every `@since Unreleased` in PHP with the version.
+- Add an Upgrade Notice entry to `readme.txt` only if a site owner must act.
 
 ## Release
 
@@ -19,11 +33,14 @@ git push origin v<version>
 
 Pushing a `v*` tag runs `.github/workflows/release.yml`, which:
 
-1. Fails unless the tag (minus the `v`) matches the `package.json` version.
+1. Runs `scripts/check-release.sh`, which fails unless every stated version matches the tag, `CHANGELOG.md` has a section for the version, `readme.txt` has no changelog, and no PHP says `@since Unreleased`.
 2. Runs `npm ci` and `npm run package`.
-3. Creates a GitHub release with generated notes and attaches `bws-block-visibility-acf-datetime-extension-<version>.zip`. The job fails if no zip matches.
+3. Checks that the zip holds the runtime files and no dev files.
+4. Creates a GitHub release with that `CHANGELOG.md` section as its body and attaches `bws-block-visibility-acf-datetime-extension-<version>.zip`.
 
 The plugin-update-checker on live sites reads that release asset.
+
+To check before tagging, run `bash scripts/check-release.sh v<version> <notes-file>`. To rebuild a failed release without moving its tag, run the Release workflow by hand (Actions, Run workflow) and give it the tag. This works for tags that contain `scripts/check-release.sh`.
 
 ## Package
 
